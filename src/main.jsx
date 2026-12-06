@@ -7,7 +7,7 @@ import { RouterProvider } from 'react-router-dom'
 import router from './routes/index.jsx'
 import 'moment-timezone'
 
-axios.defaults.baseURL =import.meta.env.VITE_API_URL
+axios.defaults.baseURL = import.meta.env.VITE_API_URL
 
 axios.interceptors.request.use((req)=>{
   req.headers.authorization = ""
