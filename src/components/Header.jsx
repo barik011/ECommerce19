@@ -45,7 +45,7 @@ function Header() {
               <NavLink to="/" className="nav-item nav-link active">Home</NavLink>
               <NavLink to="/about-us" className="nav-item nav-link">About US</NavLink>
               <NavLink to="/contact-us" className="nav-item nav-link">Contact US</NavLink>
-              <NavLink to="#" className="nav-item nav-link">Shop</NavLink>
+              <NavLink to="/shop" className="nav-item nav-link">Shop</NavLink>
               <NavLink to="#" className="nav-item nav-link">Sign In</NavLink>
               <NavLink to="#" className="nav-item nav-link">Sign Up</NavLink>
             </div>

@@ -5,6 +5,7 @@ import { createBrowserRouter } from "react-router-dom";
 import { Aboutus } from "../pages/Aboutus";
 import { PageNotFount } from "../pages/PageNotFount";
 import Contact from "../pages/Contact";
+import Shop from "../pages/Shop";
 
 const router = createBrowserRouter([
     {
@@ -22,6 +23,10 @@ const router = createBrowserRouter([
             {
                 path:'contact-us',
                 element:<Contact />
+            },
+            {
+                path:'shop',
+                element:<Shop />
             },
             {
                 path:'*',

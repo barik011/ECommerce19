@@ -1,7 +1,39 @@
-import React from 'react'
+import {React,useState} from 'react'
 import { Link } from 'react-router-dom'
+import {useForm} from 'react-hook-form'
+import {yupResolver} from '@hookform/resolvers/yup'
+import {subscribeSchema} from '../validationSchema'
+import  axios  from "axios";
+import { toast } from "react-toastify";
+const  Footer =()=> {
+  const [loading, setLoading] = useState(false);
+  const {register,reset,handleSubmit,formState:{errors}}=useForm({
+    resolver:yupResolver(subscribeSchema)
+  })
 
-function Footer() {
+  const formSubmit= async (formData)=>{
+        debugger;
+        setLoading(true)
+        try {
+         const resp = await axios.post('/subscribe', formData)
+         const respData = resp.data;
+         if(respData.success){
+          toast.success(respData.message);
+          reset();
+         }
+         else{
+          toast.warning(respData.message)
+         }
+        }
+        catch(err){
+          toast.warning(err.message)
+        }
+        finally{
+          setLoading(false)
+        }
+  }
+
+
   return (
     <>
     {/* <!-- Footer Start --> */}
@@ -19,18 +51,24 @@ function Footer() {
             </div>
             <div className="col-lg-6">
               <div className="position-relative mx-auto">
-                <input
-                  className="form-control border-0 w-100 py-3 px-4 rounded-pill"
+                <form onSubmit={handleSubmit(formSubmit)}  >
+                  <input
+                  className={`form-control border-0 w-100 py-3 px-4 rounded-pill ${errors.email?'error':''}`}
                   type="text"
                   placeholder="Your Email"
+                  name='email'
+                  {...register('email')}
                 />
+                {errors.email && <p>{errors.email.message}</p>}
                 <button
                   type="submit"
                   className="btn btn-primary border-0 border-secondary py-3 px-4 position-absolute rounded-pill text-white"
                   style={{top: 0, right: 0}}
+                  disabled={loading}
                 >
                   Subscribe Now
                 </button>
+                </form>
               </div>
             </div>
             <div className="col-lg-3">
@@ -77,10 +115,10 @@ function Footer() {
           </div>
           <div className="col-lg-3 col-md-6">
             <div className="d-flex flex-column text-start footer-item">
-              <Link className="btn-link" href="">Home</Link>
-              <Link className="btn-link" href="">About Us</Link>
-              <Link className="btn-link" href="">Contact Us</Link>
-              <Link className="btn-link" href="">Shop </Link>
+              <Link className="btn-link" to="/">Home</Link>
+              <Link className="btn-link" to="about-us">About Us</Link>
+              <Link className="btn-link" to="/contact-us">Contact Us</Link>
+              <Link className="btn-link" to="/shop">Shop </Link>
             </div>
           </div>
           <div className="col-lg-3 col-md-6">
@@ -104,7 +142,7 @@ function Footer() {
         <div className="row">
           <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
             <span className="text-light"
-              ><Link href="#"
+              ><Link to="/"
                 ><i className="fas fa-copyright text-light me-2"></i>Eyewear</Link
               >, All right reserved.</span
             >
