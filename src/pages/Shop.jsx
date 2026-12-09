@@ -24,7 +24,7 @@ const Shop = () => {
     const [selectedPrice, setSelectedPrice] = useState(null)
     const [selectedCategory, setSelectedCategory] = useState([])
     const [selectedRating, setSelectedRating] = useState([])
-
+    const [filter,setFilter]=useState('')
     const featchCategory = async () => {
         setLoading(true)
         try {
@@ -86,8 +86,31 @@ const Shop = () => {
         catch (err) {
             toast.warning(err.message);
         }
+        finally{
+            setLoading(false);
+            setIsContentLoad(false);
+        }
 
     }
+    const handleFilter= async ()=>{
+        debugger;
+        setProducts([])
+        setPagination({})
+        setIsContentLoad(true)
+        await fetchProducts()
+        setFilter(false)
+    }
+    const handleResetFilter= async ()=>{
+        debugger;
+        setProducts([])
+        setPagination({})
+        setSelectedCategory([])
+        setSelectedPrice(null)
+        setSelectedRating([])
+        await fetchProducts()
+        setFilter('')
+    }
+
 
     useEffect(() => {
         featchCategory();
@@ -95,7 +118,13 @@ const Shop = () => {
     }, [])
     useEffect(() => {
         fetchProducts()
-    }, [activeCat])
+    }, [activeCat]);
+
+    useEffect(()=>{
+        if(selectedPrice!==null || selectedCategory.length || selectedRating.length){
+            setFilter(true)
+        }
+    },[selectedPrice,selectedCategory,selectedRating])
     return (
         <>
             {/* <!-- Single Page Header start --> */}
@@ -121,6 +150,8 @@ const Shop = () => {
                                 <div className="col-lg-3">
                                     <div className="row g-4">
                                         <div className="col-lg-12">
+                                            {filter && (<button className='btn btn-primary text-white' onClick={handleFilter}>Filter</button>)}
+                                            {filter===false && (<button className='btn btn-secondary text-white' onClick={handleResetFilter}>Reset</button>)}
                                             <div className="mb-3">
                                                 <h4>Categories</h4>
                                                 <ul className="list-unstyled fruite-categorie">
@@ -132,7 +163,7 @@ const Shop = () => {
                                                                     <li key={cat?.id}>
                                                                         <div className="d-flex gap-3 align-items-center fruite-name">
                                                                             <input type="checkbox" className="form-check-input border-primary" id="cat1" />
-                                                                            <label for="cat1" className="form-check-label text-primary fw-bold" style={{ cursor: 'pointer' }}>{cat?.name}</label>
+                                                                            <label htmlFor="cat1" className="form-check-label text-primary fw-bold" style={{ cursor: 'pointer' }}>{cat?.name}</label>
                                                                         </div>
                                                                     </li>
                                                                 )
@@ -151,19 +182,36 @@ const Shop = () => {
                                                 <h4 className="mb-2">Price</h4>
                                                 <div className="d-flex flex-column gap-3">
                                                     <div className="form-check">
-                                                        <input className="form-check-input border-primary" type="radio" name="priceSort" id="priceAll" />
+                                                        <input 
+                                                        className="form-check-input border-primary" 
+                                                        type="radio" name="priceSort" id="priceAll"
+                                                        onClick={()=>setSelectedPrice(null)}
+                                                        checked={selectedPrice==''}
+                                                        />
                                                         <label className="form-check-label text-primary fw-bold cursor-po" for="priceAll" style={{ cursor: 'pointer' }}>
                                                             ALL
                                                         </label>
                                                     </div>
                                                     <div className="form-check">
-                                                        <input className="form-check-input border-primary" type="radio" name="priceSort" id="priceLowHigh" />
-                                                        <label className="form-check-label text-primary fw-bold" for="priceLowHigh" style={{ cursor: 'pointer' }}>
+                                                        <input className="form-check-input border-primary"
+                                                         type="radio" name="priceSort" id="priceLowHigh"
+                                                         onClick={()=>setSelectedPrice('ASC')}
+                                                         checked={selectedPrice=='ASC'}
+                                                         />
+                                                        <label className="form-check-label text-primary fw-bold"
+                                                         htmlFor="priceLowHigh"
+                                                         style={{ cursor: 'pointer' }}                                                         
+                                                         >
                                                             LOW TO HIGH
                                                         </label>
                                                     </div>
                                                     <div className="form-check">
-                                                        <input className="form-check-input border-primary" type="radio" name="priceSort" id="priceHighLow" />
+                                                        <input 
+                                                        className="form-check-input border-primary" 
+                                                        type="radio" name="priceSort" id="priceHighLow"
+                                                        onClick={()=>setSelectedPrice('DSC')}
+                                                        checked={selectedPrice=='DSC'}
+                                                        />
                                                         <label className="form-check-label text-primary fw-bold" for="priceHighLow" style={{ cursor: 'pointer' }}>
                                                             HIGH TO LOW
                                                         </label>
@@ -177,7 +225,7 @@ const Shop = () => {
                                                 <ul className="list-unstyled">
                                                     <li className="d-flex align-items-center mb-2">
                                                         <input type="checkbox" className="form-check-input border-primary me-2" id="star5" />
-                                                        <label for="star5" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
+                                                        <label htmlFor="star5" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
                                                             <span>
                                                                 <i className="fa fa-star text-primary"></i>
                                                                 <i className="fa fa-star text-primary"></i>
@@ -190,7 +238,7 @@ const Shop = () => {
                                                     </li>
                                                     <li className="d-flex align-items-center mb-2">
                                                         <input type="checkbox" className="form-check-input border-primary me-2" id="star4" />
-                                                        <label for="star4" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
+                                                        <label htmlFor="star4" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
                                                             <span>
                                                                 <i className="fa fa-star text-primary"></i>
                                                                 <i className="fa fa-star text-primary"></i>
@@ -202,7 +250,7 @@ const Shop = () => {
                                                     </li>
                                                     <li className="d-flex align-items-center mb-2">
                                                         <input type="checkbox" className="form-check-input border-primary me-2" id="star3" />
-                                                        <label for="star3" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
+                                                        <label htmlFor="star3" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
                                                             <span>
                                                                 <i className="fa fa-star text-primary"></i>
                                                                 <i className="fa fa-star text-primary"></i>
@@ -213,7 +261,7 @@ const Shop = () => {
                                                     </li>
                                                     <li className="d-flex align-items-center mb-2">
                                                         <input type="checkbox" className="form-check-input border-primary me-2" id="star2" />
-                                                        <label for="star2" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
+                                                        <label htmlFor="star2" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
                                                             <span>
                                                                 <i className="fa fa-star text-primary"></i>
                                                                 <i className="fa fa-star text-primary"></i>
@@ -223,7 +271,7 @@ const Shop = () => {
                                                     </li>
                                                     <li className="d-flex align-items-center mb-2">
                                                         <input type="checkbox" className="form-check-input border-primary me-2" id="star1" />
-                                                        <label for="star1" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
+                                                        <label htmlFor="star1" className="d-flex align-items-center" style={{ cursor: 'pointer' }}>
                                                             <span>
                                                                 <i className="fa fa-star text-primary"></i>
                                                             </span>

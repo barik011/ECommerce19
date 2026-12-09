@@ -12,7 +12,7 @@ const  Footer =()=> {
   })
 
   const formSubmit= async (formData)=>{
-        debugger;
+        //debugger;
         setLoading(true)
         try {
          const resp = await axios.post('/subscribe', formData)

@@ -3,7 +3,7 @@ import { imagePath, shortDescription, showPrice } from '../utils/helper'
 import { Link } from 'react-router-dom'
 
 const Products = ({ product ,classNames = 'col-md-6 col-lg-4 col-xl-3' }) => {
-  debugger;
+ // debugger;
   const { id = '', name = '', image = '', price = 0, information = '', } = product
   console.log(product)
   return (
