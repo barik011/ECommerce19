@@ -194,7 +194,7 @@ const Shop = () => {
                                                     </div>
                                                     <div className="form-check">
                                                         <input className="form-check-input border-primary"
-                                                         type="radio" name="priceSort" id="priceLowHigh"
+                                                         type="radio" name="priceSort"  id="priceLowHigh"
                                                          onClick={()=>setSelectedPrice('ASC')}
                                                          checked={selectedPrice=='ASC'}
                                                          />
@@ -316,7 +316,7 @@ const Shop = () => {
                                             products?.length > 0 ? (
                                                 products?.map((prod) => {
                                                     return (
-                                                        <Products product={prod} key={prod?.id}  classNames="col-md-6 col-lg-6 col-xl-4" />
+                                                        <Products product={prod} key={prod?.id}  classNames="col-md-6 col-lg-6 col-xl-4 " />
                                                     )
                                                 })
                                             ) : (
